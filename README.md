@@ -1,5 +1,7 @@
 # tidwick.dev
 
+[![Workers Builds](https://img.shields.io/github/check-runs/tidwick/tidwick.dev/main?nameFilter=Workers%20Builds%3A%20tidwick-site&label=Workers%20Builds)](https://github.com/tidwick/tidwick.dev/commits/main)
+
 Static site for [tidwick](https://github.com/tidwick/tidwick), built with Astro.
 
     npm install
@@ -12,7 +14,7 @@ serves only `public/`.
 
 ## Deploys
 
-CI deploys the site, never a laptop. A push to `main` runs `.github/workflows/deploy.yml`:
-`just ci`, then `just deploy`, in the `production` GitHub environment, which holds
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Without them the job fails with a message.
+Cloudflare Workers Builds deploys `main` to [tidwick.dev](https://tidwick.dev/); a pull request
+gets a Preview URL. GitHub Actions only tests (`just ci`), and no workflow holds a Cloudflare
+credential. If Workers Builds is down, a maintainer runs `npm run build`, then `npx wrangler deploy`.
 The site deploys from `main`; the app repository has the `next`/`main` release flow.

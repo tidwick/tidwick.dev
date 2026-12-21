@@ -1,7 +1,10 @@
 {
   "name": "tidwick-site",
   "compatibility_date": "2026-07-18",
+  "routes": [{ "pattern": "tidwick.dev", "custom_domain": true }],
   "workers_dev": false,
+  // Pull request previews are served on workers.dev; without this they get no URL.
+  "preview_urls": true,
   "assets": { "directory": "./dist" },
   "observability": { "enabled": true, "logs": { "invocation_logs": true } }
 }
